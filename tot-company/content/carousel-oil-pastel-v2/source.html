@@ -1,0 +1,136 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@500;700&family=Alexandria:wght@400;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,700&family=Allura&display=block" rel="stylesheet">
+<style>
+:root{--cream:#FBF1E6;--peach:#E9966B;--peachd:#D97D52;--sage:#A7B98A;--lime:#D9E8A6;--cocoa:#4A3A2C;--sand:#F6E3D2}
+html,body{margin:0}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--cream);color:var(--cocoa);display:none;box-sizing:border-box;padding:110px 84px 90px}
+.s.on{display:block}
+.s::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dark{background:var(--cocoa);color:var(--cream)}
+.pch{background:var(--peach);color:var(--cream)}
+.sg{background:var(--sage);color:var(--cocoa)}
+.top{position:absolute;top:56px;left:84px;right:84px;display:flex;justify-content:space-between;align-items:center;direction:ltr;font:600 20px Alexandria;letter-spacing:4px;opacity:.75}
+.top .k{font:400 44px Allura;letter-spacing:0;opacity:1}
+.en{font:italic 500 58px/1 Fraunces;direction:ltr;text-align:right;color:var(--peach);letter-spacing:-.5px}
+.pch .en,.dark .en{color:var(--lime)}
+.sg .en{color:var(--cream)}
+.h{font:700 84px/1.25 Marhey;margin:14px 0 0;letter-spacing:-.5px}
+.b{font:400 36px/1.7 Alexandria}
+.b b{font-weight:700;color:var(--peachd)}
+.dark .b b,.pch .b b{color:var(--lime)}
+.ph{display:block;object-fit:cover;border-radius:28px}
+.chip{display:inline-flex;align-items:center;gap:12px;background:var(--cocoa);color:var(--cream);font:600 22px Alexandria;letter-spacing:3px;padding:14px 26px;border-radius:999px;direction:ltr}
+.card{border-radius:28px;padding:34px 36px;box-sizing:border-box}
+.num{font:italic 700 72px/1 Fraunces;color:var(--peach);direction:ltr}
+.row{display:flex;justify-content:space-between;gap:20px;padding:26px 0;border-bottom:2px dashed rgba(251,241,230,.22);font:400 32px/1.4 Alexandria}
+.row span:first-child{opacity:.7}
+.row span:last-child{font-weight:600;text-align:left}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="s pch" id="p1" style="padding:0">
+ <div style="position:absolute;top:84px;left:84px;right:84px">
+  <div class="en" style="font-size:66px">oil pastel × oil</div>
+  <div class="h" style="font-size:100px;line-height:1.15">رسمتي بالباستيل<br>الزيتي والزيت</div>
+ </div>
+ <img src="img/real.png" style="position:absolute;left:250px;top:520px;width:580px;height:800px;object-fit:cover;object-position:top;border-radius:20px 20px 0 0;box-shadow:0 -10px 60px rgba(74,58,44,.35);transform:rotate(-3deg)">
+ <div style="position:absolute;right:70px;top:640px;width:210px;height:210px;border-radius:50%;background:var(--lime);color:var(--cocoa);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);text-align:center">
+  <div style="font:700 40px/1.1 Marhey">رسمة<br>حقيقية</div><div style="font:italic 500 24px Fraunces;margin-top:6px">real art</div></div>
+ <div class="chip" style="position:absolute;bottom:70px;left:70px;background:var(--cream);color:var(--cocoa)">SWIPE →</div>
+</section>
+
+<!-- 2 TOOLS -->
+<section class="s" id="p2"><div class="top"><span>01 / 07</span><span class="k">Khalida</span></div>
+ <div class="en">my tools</div><div class="h">أدواتي</div>
+ <img src="img/tools.png" class="ph" style="width:100%;height:560px;margin-top:34px">
+ <div style="display:flex;flex-direction:column;gap:18px;margin-top:34px">
+  <div class="b" style="display:flex;gap:22px;align-items:center"><span class="num" style="font-size:54px">01</span><span><b>Mont Marte Signature</b> باستيل زيتي ناعم</span></div>
+  <div class="b" style="display:flex;gap:22px;align-items:center"><span class="num" style="font-size:54px">02</span><span><b>زيت الكتان</b> لدمج الطبقات</span></div>
+  <div class="b" style="display:flex;gap:22px;align-items:center"><span class="num" style="font-size:54px">03</span><span>فرشاة مسطحة، قطنة، ورق كرافت</span></div>
+ </div>
+</section>
+
+<!-- 3 SOFT VS REGULAR -->
+<section class="s dark" id="p3"><div class="top"><span>02 / 07</span><span class="k">Khalida</span></div>
+ <div class="en">soft vs regular</div><div class="h">العادي ولا الناعم؟</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:50px">
+  <div class="card" style="background:rgba(251,241,230,.08)">
+   <div style="font:700 44px Marhey;opacity:.8">العادي</div>
+   <div class="row"><span>الملمس</span><span>قاسي وشمعي</span></div>
+   <div class="row"><span>التغطية</span><span>خفيفة</span></div>
+   <div class="row"><span>الدمج</span><span>صعب</span></div>
+   <div class="row" style="border:0"><span>الطبقات</span><span>تتزحلق</span></div>
+  </div>
+  <div class="card" style="background:var(--peach)">
+   <div style="font:700 44px Marhey">الناعم ✦</div>
+   <div class="row"><span>الملمس</span><span>مثل الزبدة</span></div>
+   <div class="row"><span>التغطية</span><span>قوية</span></div>
+   <div class="row"><span>الدمج</span><span>بالإصبع</span></div>
+   <div class="row" style="border:0"><span>الطبقات</span><span>تركب</span></div>
+  </div>
+ </div>
+ <div class="card" style="background:var(--lime);color:var(--cocoa);margin-top:30px;font:600 36px/1.6 Alexandria">السر: الناعم فيه <span style="color:var(--peachd)">زيت أكثر وشمع أقل</span>، عشان جذي يذوب ويندمج.</div>
+ <img src="img/tools.png" class="ph" style="position:absolute;left:84px;right:84px;bottom:70px;width:912px;height:150px;object-position:center 40%">
+</section>
+
+<!-- 4 WHY OIL -->
+<section class="s sg" id="p4"><div class="top"><span>03 / 07</span><span class="k">Khalida</span></div>
+ <div class="en">why add oil?</div><div class="h">ليش خلطته بالزيت؟</div>
+ <div class="b" style="margin-top:20px">قطرة <b style="color:var(--cocoa);background:var(--lime);padding:0 10px;border-radius:8px">زيت كتان</b> على الفرشاة، وتمررينها فوق الباستيل:</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px">
+  <div class="card" style="background:var(--cream)"><div class="num" style="font-size:50px">01</div><div style="font:700 38px/1.4 Marhey;margin-top:8px">يذوب مثل البوية</div></div>
+  <div class="card" style="background:var(--cream)"><div class="num" style="font-size:50px">02</div><div style="font:700 38px/1.4 Marhey;margin-top:8px">الدمج يصير ناعم</div></div>
+  <div class="card" style="background:var(--cream)"><div class="num" style="font-size:50px">03</div><div style="font:700 38px/1.4 Marhey;margin-top:8px">ألوان أعمق ولمعة</div></div>
+  <div class="card" style="background:var(--cream)"><div class="num" style="font-size:50px">04</div><div style="font:700 38px/1.4 Marhey;margin-top:8px">شكل لوحة زيتية</div></div>
+ </div>
+ <img src="img/crop_scarf.png" class="ph" style="width:100%;height:330px;margin-top:30px">
+</section>
+
+<!-- 5 STEPS -->
+<section class="s" id="p5"><div class="top"><span>04 / 07</span><span class="k">Khalida</span></div>
+ <div class="en">how I did it</div><div class="h">شلون رسمتها</div>
+ <div style="margin-top:40px;display:flex;flex-direction:column;gap:30px">
+  <div style="display:flex;gap:28px;align-items:flex-start"><span class="num">1</span><div class="b"><b>الخلفية:</b> أزرق فاتح على الكرافت، وخليت حدود حولها.</div></div>
+  <div style="display:flex;gap:28px;align-items:flex-start"><span class="num">2</span><div class="b"><b>الأشكال الكبيرة:</b> الراس، القبعة، الوشاح، الجاكيت، بضغط خفيف.</div></div>
+  <div style="display:flex;gap:28px;align-items:flex-start"><span class="num">3</span><div class="b"><b>الزيت:</b> فرشاة فيها شوية زيت على المساحات الكبيرة.</div></div>
+  <div style="display:flex;gap:28px;align-items:flex-start"><span class="num">4</span><div class="b"><b>الطبقة الثانية:</b> باستيل فوق الزيت لملمس الصوف.</div></div>
+  <div style="display:flex;gap:28px;align-items:flex-start"><span class="num">5</span><div class="b"><b>التفاصيل:</b> العيون والخشم بالأسود، واللمعة بالأبيض آخر شي.</div></div>
+ </div>
+ <div style="position:absolute;left:84px;right:84px;bottom:80px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px"><img src="img/crop_face.png" class="ph" style="width:100%;height:230px"><img src="img/crop_hat.png" class="ph" style="width:100%;height:230px"><img src="img/crop_jacket.png" class="ph" style="width:100%;height:230px"></div>
+</section>
+
+<!-- 6 TEXTURE -->
+<section class="s dark" id="p6"><div class="top"><span>05 / 07</span><span class="k">Khalida</span></div>
+ <div class="en">up close</div><div class="h">قربوا وشوفوا الملمس</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px">
+  <div style="position:relative"><img src="img/crop_face.png" class="ph" style="width:100%;height:430px"><span class="chip" style="position:absolute;bottom:18px;right:18px;background:var(--cream);color:var(--cocoa);font:600 26px Alexandria;letter-spacing:0">الوجه</span></div>
+  <div style="position:relative"><img src="img/crop_hat.png" class="ph" style="width:100%;height:430px"><span class="chip" style="position:absolute;bottom:18px;right:18px;background:var(--cream);color:var(--cocoa);font:600 26px Alexandria;letter-spacing:0">القبعة</span></div>
+  <div style="position:relative"><img src="img/crop_scarf.png" class="ph" style="width:100%;height:430px"><span class="chip" style="position:absolute;bottom:18px;right:18px;background:var(--peach);color:var(--cream);font:600 26px Alexandria;letter-spacing:0">الوشاح + زيت</span></div>
+  <div style="position:relative"><img src="img/crop_jacket.png" class="ph" style="width:100%;height:430px"><span class="chip" style="position:absolute;bottom:18px;right:18px;background:var(--cream);color:var(--cocoa);font:600 26px Alexandria;letter-spacing:0">الجاكيت</span></div>
+ </div>
+</section>
+
+<!-- 7 TIPS -->
+<section class="s pch" id="p7"><div class="top"><span>06 / 07</span><span class="k">Khalida</span></div>
+ <div class="en">tips</div><div class="h">قبل لا تجربون</div>
+ <div style="margin-top:44px;display:flex;flex-direction:column;gap:22px">
+  <div class="card" style="background:var(--cream);color:var(--cocoa);font:600 36px/1.5 Alexandria;padding:28px 36px">✦ قطرة زيت وحدة تكفي</div>
+  <div class="card" style="background:var(--cream);color:var(--cocoa);font:600 36px/1.5 Alexandria;padding:28px 36px">✦ ورق ثقيل أو كرافت، مو خفيف</div>
+  <div class="card" style="background:var(--cream);color:var(--cocoa);font:600 36px/1.5 Alexandria;padding:28px 36px">✦ الفاتح آخر شي، والأبيض للمعة</div>
+  <div class="card" style="background:var(--cream);color:var(--cocoa);font:600 36px/1.5 Alexandria;padding:28px 36px">✦ امسحوا رأس الباستيل بين الألوان</div>
+  <div class="card" style="background:var(--cocoa);color:var(--cream);font:600 36px/1.5 Alexandria;padding:28px 36px">✦ الريحة خفيفة، بس هوّوا المكان</div>
+ </div>
+</section>
+
+<!-- 8 FINAL -->
+<section class="s" id="p8" style="padding:0">
+ <div style="position:absolute;inset:0 0 auto 0;height:760px;background:var(--peach)"></div>
+ <img src="img/real.png" style="position:absolute;left:260px;top:90px;width:560px;height:790px;object-fit:cover;border:16px solid #fff;box-shadow:0 30px 70px rgba(74,58,44,.35);transform:rotate(2deg)">
+ <div style="position:absolute;left:84px;right:84px;bottom:90px;text-align:center">
+  <div class="h" style="font-size:80px">هذي رسمتي الحقيقية</div>
+  <div class="b" style="margin-top:6px">بدون فلاتر · بإيدي · باستيل زيتي وزيت</div>
+  <div style="display:flex;justify-content:center;gap:18px;margin-top:30px"><span class="chip" style="background:var(--peach)">SAVE ✦</span><span class="chip">SHARE ↗</span></div>
+ </div>
+ <div style="position:absolute;bottom:36px;right:84px;font:400 50px Allura;direction:ltr">Khalida</div>
+</section>
+</body></html>

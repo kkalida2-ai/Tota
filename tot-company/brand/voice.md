@@ -30,6 +30,7 @@
 - **إنجليزي:** Cormorant Garamond (عناوين 64 · نص 26) · Allura (لمسة/توقيع 48)
 - **عربي:** Aref Ruqaa (عناوين 60 · فرعي 40) · Amiri (نص 26)
 - **التوقيع:** Khalida بخط Allura
+- **مقترح Peach Studio 2.0 (بانتظار اعتماد خالده):** عناوين عربي Marhey 700 · نص Alexandria · لمسة إنجليزي Fraunces Italic · خلفيات سلايدات متناوبة (كريمي #FBF1E6، خوخي، كاكاو، سيج) + كروت وأرقام كبيرة. المرجع: `content/carousel-oil-pastel-v2/source.html`
 
 ## سجل التعديلات
 | كتبنا | خالده عدلته إلى | الدرس |
