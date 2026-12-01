@@ -24,12 +24,12 @@
 ## حسابات ما تبي تشبهها (ولماذا)
 - [ ]
 
-## الهوية البصرية (معتمدة: brand/visual-identity.png)
-- **الستايل:** ورق كريمي، خط يد + سيرف عريض متباعد + مائل صغير. مستوحى من مراجع خالده (Whimsical / Belvare).
-- **الألوان:** Plum ink #2E1F2B · Paper #F4ECE1 · Lilac #A99BC9 · Blush #E8A3B8 · River #5E86B8 · Terracotta #B4683F
-- **الخطوط:** Allura (عناوين) · Playfair Display SC (حروف كبيرة متباعدة) · Lora مائل (نصوص) · Amiri (عربي)
-- **الكتابة على الفيديو:** بالإنجليزي. الوصف عن الرسمة بالعربي.
-- **التوقيع:** Khalida بخط Allura · MIXED MEDIA · KUWAIT
+## الهوية البصرية (معتمدة: Direction A · Peach Studio · brand/directions/direction_A.png)
+- **الستايل:** خوخي هادي، ضوء شمس وظلال ناعمة، فخم وفني.
+- **الألوان:** Peach #E9966B · Sand #F6E3D2 · Sage #A7B98A · Lime #D9E8A6 · Cocoa #4A3A2C
+- **إنجليزي:** Cormorant Garamond (عناوين 64 · نص 26) · Allura (لمسة/توقيع 48)
+- **عربي:** Aref Ruqaa (عناوين 60 · فرعي 40) · Amiri (نص 26)
+- **التوقيع:** Khalida بخط Allura
 
 ## سجل التعديلات
 | كتبنا | خالده عدلته إلى | الدرس |
