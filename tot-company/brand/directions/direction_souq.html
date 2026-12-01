@@ -1,0 +1,86 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Rakkas&family=Alexandria:wght@400;600&family=Young+Serif&family=Allura&display=block" rel="stylesheet">
+<style>
+:root{--paper:#E8D6AE;--red:#D7262B;--green:#1E9467;--orange:#E86F2E;--lime:#8CC63F;--ink:#1C1613;--cocoa:#6B4A3A;--cream:#FFF7E8}
+html,body{margin:0}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;display:none;box-sizing:border-box}
+.s.on{display:block}
+.paper{background:var(--paper)}
+.paper::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(120,80,30,.18),transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(120,80,30,.2),transparent 50%),radial-gradient(ellipse at 60% 10%,rgba(255,255,255,.25),transparent 40%);pointer-events:none}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stars{position:absolute;inset:0;border:58px solid var(--red)}
+.ar{font-family:Lalezar}
+.rk{font-family:Rakkas}
+.en{font-family:'Young Serif';direction:ltr}
+.b{font:400 30px/1.6 Alexandria}
+.lab{font:600 19px Alexandria;letter-spacing:3px;color:var(--cocoa)}
+.stamp{position:relative;padding:22px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
+.stamp canvas{position:absolute;inset:0}
+.stamp .in{position:relative;height:100%;box-sizing:border-box;padding:22px 24px;display:flex;flex-direction:column}
+</style></head><body>
+
+<section class="s paper grain" id="p1">
+ <div class="stars"></div><div class="sr"></div>
+ <div style="position:absolute;inset:58px;padding:50px 56px;box-sizing:border-box">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+   <div><div class="ar" style="font-size:118px;line-height:1;color:var(--red)">هوية توت</div><div class="en" style="font-size:40px;color:var(--green);margin-top:8px;text-align:right">Souq Stamp · TOT Studio</div></div>
+   <div class="en" style="font-size:22px;color:var(--cocoa);text-align:left;line-height:1.4">VISUAL<br>IDENTITY<br>N° 02</div>
+  </div>
+  <div style="height:4px;background:var(--ink);margin:26px 0 30px"></div>
+  <div style="display:grid;grid-template-columns:430px 396px;gap:30px">
+   <div>
+    <div class="lab">عناوين · LALEZAR</div>
+    <div class="ar" style="font-size:96px;line-height:1.15">تعال ارسم</div>
+    <div class="lab" style="margin-top:34px">لمسة · RAKKAS</div>
+    <div class="rk" style="font-size:72px;line-height:1.25;color:var(--green)">درجات الألوان</div>
+    <div class="lab" style="margin-top:34px">ENGLISH · YOUNG SERIF</div>
+    <div class="en" style="font-size:62px;line-height:1.15;text-align:right">Oil Pastel 2026</div>
+    <div class="lab" style="margin-top:34px">نص · ALEXANDRIA</div>
+    <div class="b">رسمتي الحقيقية، خطوة بخطوة.</div>
+   </div>
+   <div style="display:grid;grid-template-columns:187px 187px;gap:22px;align-content:start">
+    <div class="stamp" style="height:440px;width:187px;box-sizing:border-box" data-c="#FFF7E8"><div class="in" style="background:var(--orange)"><div class="ar" style="font-size:42px;line-height:1.1;color:var(--ink)">دبدوب</div><div class="en" style="font-size:22px;color:var(--ink)">Teddy</div><img src="real.png" style="flex:1;min-height:0;object-fit:cover;margin-top:10px;border:4px solid var(--ink)"><div class="en" style="font-size:15px;margin-top:8px;color:var(--ink);display:flex;justify-content:space-between"><span>KUWAIT</span><span>2026</span></div></div></div>
+    <div class="stamp" style="height:440px;width:187px;box-sizing:border-box" data-c="#F3E2C6"><div class="in" style="background:var(--lime)"><div class="ar" style="font-size:42px;line-height:1.1;color:var(--ink)">باستيل</div><div class="en" style="font-size:22px;color:var(--ink)">Pastel</div><img src="tools.png" style="flex:1;min-height:0;object-fit:cover;margin-top:10px;border:4px solid var(--ink)"><div class="en" style="font-size:15px;margin-top:8px;color:var(--ink);display:flex;justify-content:space-between"><span>N° 01</span><span>TOT</span></div></div></div>
+    <div style="grid-column:1/3;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px">
+     <div><div style="height:150px;background:var(--red);border-radius:6px"></div><div class="en" style="font-size:17px;margin-top:6px">Souq Red</div></div>
+     <div><div style="height:150px;background:var(--green);border-radius:6px"></div><div class="en" style="font-size:17px;margin-top:6px">Mint Tea</div></div>
+     <div><div style="height:150px;background:var(--orange);border-radius:6px"></div><div class="en" style="font-size:17px;margin-top:6px">Chai</div></div>
+     <div><div style="height:150px;background:var(--ink);border-radius:6px"></div><div class="en" style="font-size:17px;margin-top:6px">Ink</div></div>
+    </div>
+   </div>
+  </div>
+  <div style="height:4px;background:var(--ink);margin:120px 0 22px"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <div class="b" style="font-size:26px;max-width:620px">ورق قديم، إطارات طوابع ونجوم، كولاج حقيقي، وخط عربي عريض.</div>
+   <div style="font:400 74px Allura;direction:ltr;color:var(--red)">Khalida</div>
+  </div>
+ </div>
+</section>
+
+<section class="s paper grain" id="p2">
+ <div class="stars"></div><div class="sr"></div>
+ <div style="position:absolute;inset:58px;box-sizing:border-box">
+  <div style="position:absolute;top:48px;right:56px;left:56px">
+   <div class="ar" style="font-size:150px;line-height:1.05;color:var(--red)">أويل باستيل</div>
+   <div style="display:flex;align-items:center;gap:18px;margin-top:4px"><div class="rk" style="font-size:84px;line-height:1.2;color:var(--green)">+ زيت</div><div style="height:26px;flex:1;background:var(--red)"></div></div>
+  </div>
+  <div class="stamp" style="position:absolute;left:150px;top:390px;width:660px;height:740px;transform:rotate(-4deg)" data-c="#FFF7E8"><div class="in" style="background:var(--orange);padding:28px">
+   <img src="real.png" style="flex:1;min-height:0;object-fit:cover;border:6px solid var(--ink)">
+   <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;color:var(--ink)"><div class="ar" style="font-size:54px;line-height:1">رسمتي الحقيقية</div><div class="en" style="font-size:30px">Real Art</div></div>
+  </div></div>
+  <div class="en" style="position:absolute;bottom:34px;left:56px;font-size:26px;background:var(--ink);color:var(--paper);padding:12px 26px;border-radius:999px">SWIPE →</div>
+  <div style="position:absolute;bottom:18px;right:56px;font:400 70px Allura;direction:ltr;color:var(--red)">Khalida</div>
+ </div>
+</section>
+
+<script>
+document.querySelectorAll('.sr').forEach(el=>{const n=17,m=21;let h='';
+ const st=(x,y)=>h+=`<div style="position:absolute;left:${x-15}px;top:${y-15}px;width:30px;height:30px;color:#1E9467;font-size:40px;line-height:30px;text-align:center">✸</div>`;
+ for(let i=0;i<n;i++){const x=29+i*(1022/(n-1));st(x,29);st(x,1321)}
+ for(let i=1;i<m-1;i++){const y=29+i*(1292/(m-1));st(29,y);st(1051,y)}
+ el.innerHTML=h;});
+window.perf=()=>document.querySelectorAll('.stamp').forEach(s=>{if(!s.offsetWidth||s.querySelector('canvas'))return;const w=s.offsetWidth,h=s.offsetHeight;const c=document.createElement('canvas');c.width=w;c.height=h;s.prepend(c);const x=c.getContext('2d');x.fillStyle=s.dataset.c;x.fillRect(0,0,w,h);x.globalCompositeOperation='destination-out';const r=8,nx=Math.round(w/24),ny=Math.round(h/24);
+ for(let i=0;i<=nx;i++){const cx=i*w/nx;x.beginPath();x.arc(cx,0,r,0,7);x.fill();x.beginPath();x.arc(cx,h,r,0,7);x.fill();}
+ for(let i=0;i<=ny;i++){const cy=i*h/ny;x.beginPath();x.arc(0,cy,r,0,7);x.fill();x.beginPath();x.arc(w,cy,r,0,7);x.fill();}});
+</script>
+</body></html>
