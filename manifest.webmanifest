@@ -1,0 +1,16 @@
+{
+  "name": "دفتر الحضور",
+  "short_name": "الحضور",
+  "description": "تسجيل حضور وغياب الطالبات بفصول متعددة وسجل وإحصائيات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0a12",
+  "theme_color": "#0b0a12",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

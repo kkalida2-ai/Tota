@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="دفتر الحضور">
 <title>دفتر الحضور</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
@@ -555,22 +558,33 @@ td.who{white-space:nowrap;font-weight:500}
   <section class="view" id="v-keep" hidden>
     <div class="sheet">
       <h2>انقلي بياناتك</h2>
-      <p class="sub">بياناتك محفوظة في هذا المتصفح وحده ولا تغادره. انسخي النص التالي واحفظيه في ملاحظاتك لتستعيديه على جهاز آخر.</p>
+      <p class="sub">بياناتك محفوظة في هذا المتصفح وحده ولا تغادره. نزّلي ملف النسخة واحفظيه في مكان آمن، أو انسخي النص في ملاحظاتك، لتستعيديه على هذا الجهاز أو غيره.</p>
       <label for="keep-out">بياناتك</label>
-      <textarea id="keep-out" readonly></textarea>
-      <div class="fields" style="margin-top:14px"><button class="ghost" type="button" id="keep-copy">نسخ</button></div>
+      <textarea id="keep-out" dir="ltr" readonly></textarea>
+      <div class="fields" style="margin-top:14px">
+        <button class="act" type="button" id="keep-file">تنزيل ملف النسخة</button>
+        <button class="ghost" type="button" id="keep-copy">نسخ النص</button>
+      </div>
+      <p class="sub" id="keep-last" style="margin:12px 0 0"></p>
     </div>
     <div class="sheet">
       <h2>استعادة</h2>
-      <p class="sub">الصقي النص المحفوظ هنا. سيحل محل كل ما هو موجود الآن.</p>
+      <p class="sub">الصقي النص المحفوظ أو افتحي ملف النسخة. سيحل محل كل ما هو موجود الآن.</p>
       <label for="keep-in">النص المحفوظ</label>
-      <textarea id="keep-in" placeholder="الصقي هنا…"></textarea>
-      <div class="fields" style="margin-top:14px"><button class="act" type="button" id="keep-restore">استعادة</button></div>
+      <textarea id="keep-in" dir="auto" placeholder="الصقي هنا…"></textarea>
+      <div class="fields" style="margin-top:14px">
+        <button class="act" type="button" id="keep-restore">استعادة من النص</button>
+        <button class="ghost" type="button" id="keep-open">فتح ملف نسخة…</button>
+        <input type="file" id="keep-pick" accept=".json,application/json,text/plain" hidden>
+      </div>
     </div>
     <div class="sheet">
       <h2>حذف كل شيء</h2>
-      <p class="sub">يمسح الفصول والأسماء والسجلات نهائياً بلا رجعة. خذي نسخة احتياطية أولاً.</p>
-      <div class="fields"><button class="ghost peril" type="button" id="wipe">حذف كل البيانات</button></div>
+      <p class="sub">يمسح الفصول والأسماء والسجلات. يمكنك التراجع مباشرة بعده، لكن خذي نسخة احتياطية أولاً.</p>
+      <div class="fields">
+        <button class="ghost peril" type="button" id="wipe">حذف كل البيانات</button>
+        <button class="ghost" type="button" id="undo" hidden>تراجع عن آخر استعادة أو حذف</button>
+      </div>
     </div>
   </section>
 
@@ -686,25 +700,80 @@ td.who{white-space:nowrap;font-weight:500}
 /* ============ البيانات ============ */
 var KEY='attendance_v2', OLD_S='att_students', OLD_R='att_records';
 
+var PREV=KEY+'_prev', LAST=KEY+'_lastbackup';
 function blank(){return {classes:[{id:'c1',name:'الفصل الأول',students:[]}],records:{c1:{}},current:'c1'}}
+
+/* تنقية أي بيانات تدخل التطبيق (من التخزين أو من نسخة ملصوقة):
+   تُسقط ما هو تالف بدل أن يكسر الصفحة. تُرجع null إن لم يبق فصل صالح. */
+var DAY_RE=/^\d{4}-\d{2}-\d{2}$/;
+function str(v,max){return typeof v==='string'?v.trim().replace(/\s+/g,' ').slice(0,max):''}
+function clean(d){
+  if(!d||typeof d!=='object'||!Array.isArray(d.classes))return null;
+  var out={classes:[],records:{},current:null},seenC={};
+  d.classes.forEach(function(c){
+    if(!c||typeof c!=='object')return;
+    var id=str(c.id,64);if(!id||seenC[id])return;seenC[id]=1;
+    var name=str(c.name,120)||'فصل بلا اسم',seenS={},seenN={},students=[];
+    (Array.isArray(c.students)?c.students:[]).forEach(function(s){
+      if(!s||typeof s!=='object')return;
+      var sid=str(s.id,64),sn=str(s.name,120);
+      if(!sid||!sn||seenS[sid]||seenN[sn])return;
+      seenS[sid]=seenN[sn]=1;students.push({id:sid,name:sn});
+    });
+    var src=(d.records&&typeof d.records==='object'&&d.records[id])||{},r={};
+    if(typeof src==='object')Object.keys(src).forEach(function(day){
+      if(!DAY_RE.test(day)||!src[day]||typeof src[day]!=='object')return;
+      var row={},n=0;
+      Object.keys(src[day]).forEach(function(sid){
+        var st=src[day][sid];
+        if(seenS[sid]&&(st==='present'||st==='absent')){row[sid]=st;n++}
+      });
+      if(n)r[day]=row;
+    });
+    out.classes.push({id:id,name:name,students:students});out.records[id]=r;
+  });
+  if(!out.classes.length)return null;
+  out.current=seenC[d.current]?d.current:out.classes[0].id;
+  return out;
+}
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function load(){
-  var d=null;
-  try{ d=JSON.parse(localStorage.getItem(KEY)||'null') }catch(e){}
-  if(!d||!d.classes||!d.classes.length){
+  var d=clean(read(KEY));
+  if(!d){
     d=blank();
     try{                                              /* ترحيل بيانات النسخة الأولى */
-      var os=JSON.parse(localStorage.getItem(OLD_S)||'[]');
-      var or=JSON.parse(localStorage.getItem(OLD_R)||'{}');
-      if(os.length){d.classes[0].students=os;d.records.c1=or||{}}
+      var os=read(OLD_S),or=read(OLD_R);
+      if(Array.isArray(os)&&os.length){
+        d=clean({classes:[{id:'c1',name:'الفصل الأول',students:os}],records:{c1:or||{}},current:'c1'})||blank();
+      }
     }catch(e){}
   }
-  if(!d.records)d.records={};
-  d.classes.forEach(function(c){if(!d.records[c.id])d.records[c.id]={}});
-  if(!d.classes.some(function(c){return c.id===d.current}))d.current=d.classes[0].id;
   return d;
 }
 var DATA=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DATA))}catch(e){toast('تعذّر الحفظ في هذا المتصفح')}}
+var saveWarned=false;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(DATA));saveWarned=false}
+  catch(e){
+    if(!saveWarned)toast('تعذّر الحفظ — المساحة ممتلئة أو التصفح خاص. نزّلي نسخة احتياطية الآن');
+    saveWarned=true;
+  }
+}
+/* لقطة تُحفظ قبل أي عملية تستبدل كل البيانات، ليمكن التراجع عنها */
+function snapshot(){try{localStorage.setItem(PREV,JSON.stringify(DATA))}catch(e){}}
+
+/* اطلب من المتصفح ألا يمسح التخزين تلقائياً عند ضيق المساحة */
+if(navigator.storage&&navigator.storage.persist){
+  navigator.storage.persisted().then(function(p){if(!p)navigator.storage.persist()}).catch(function(){});
+}
+/* تبويبان مفتوحان على الصفحة نفسها: يبقيان متطابقين بدل أن يمحو أحدهما تعديلات الآخر */
+addEventListener('storage',function(e){
+  if(e.key!==KEY)return;
+  var d=clean(read(KEY));if(!d)return;
+  var cur=DATA.current;DATA=d;
+  if(DATA.classes.some(function(c){return c.id===cur}))DATA.current=cur;
+  drawAll();
+});
 function cls(){return DATA.classes.filter(function(c){return c.id===DATA.current})[0]}
 function rec(){return DATA.records[DATA.current]}
 function uid(p){return p+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36)}
@@ -795,9 +864,10 @@ document.getElementById('k-edit').onclick=function(){
 document.getElementById('k-del').onclick=function(){
   var c=cls();
   if(DATA.classes.length===1){toast('هذا فصلك الوحيد — لا يمكن حذفه');return}
-  askYes({title:'حذف «'+c.name+'»؟',msg:'يمضي معه كشف الأسماء وكل سجلات حضوره. لا رجعة.',
+  askYes({title:'حذف «'+c.name+'»؟',msg:'يمضي معه كشف الأسماء وكل سجلات حضوره. يمكنك التراجع من تبويب «النسخة».',
           yes:'حذف الفصل',peril:true}).then(function(y){
     if(!y)return;
+    snapshot();
     DATA.classes=DATA.classes.filter(function(x){return x.id!==c.id});
     delete DATA.records[c.id];DATA.current=DATA.classes[0].id;
     save();drawAll();toast('حُذف الفصل');
@@ -1058,39 +1128,82 @@ sFind.addEventListener('input',drawStats);
 
 /* ============ النسخة الاحتياطية ============ */
 var keepOut=document.getElementById('keep-out');
-function drawKeep(){keepOut.value=JSON.stringify(DATA)}
+function drawKeep(){
+  keepOut.value=JSON.stringify(DATA);
+  var last=+localStorage.getItem(LAST)||0,el=document.getElementById('keep-last');
+  var has=Object.keys(DATA.records).some(function(k){return Object.keys(DATA.records[k]).length});
+  if(!last)el.textContent=has?'لم تُؤخذ نسخة احتياطية بعد — يُنصح بتنزيل ملف الآن.':'';
+  else{
+    var days=Math.floor((Date.now()-last)/864e5);
+    el.textContent='آخر نسخة: '+(days<1?'اليوم':days===1?'أمس':'قبل '+days+' يوم')+
+      (days>=7?' — حان وقت نسخة جديدة.':'');
+  }
+  document.getElementById('undo').hidden=!localStorage.getItem(PREV);
+}
+function markBackup(){try{localStorage.setItem(LAST,String(Date.now()))}catch(e){}drawKeep()}
+document.getElementById('keep-file').onclick=function(){
+  var blob=new Blob([JSON.stringify(DATA,null,1)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='attendance-'+today()+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  markBackup();toast('نُزّل ملف النسخة');
+};
+function restoreFrom(raw){
+  var d=null;
+  try{d=clean(JSON.parse(raw))}catch(e){}
+  if(!d){toast('النسخة غير صالحة — تأكدي أنها كاملة');return Promise.resolve(false)}
+  var n=d.classes.reduce(function(a,c){return a+c.students.length},0);
+  return askYes({title:'استعادة النسخة؟',
+    msg:d.classes.length+' فصل · '+n+' طالبة. تحل محل كل ما هو موجود الآن، ويمكنك التراجع بعدها.',
+    yes:'استعادة',peril:true}).then(function(y){
+    if(!y)return false;
+    snapshot();DATA=d;save();drawAll();toast('استُعيدت بياناتك');return true;
+  });
+}
+var pick=document.getElementById('keep-pick');
+document.getElementById('keep-open').onclick=function(){pick.value='';pick.click()};
+pick.onchange=function(){
+  var f=pick.files&&pick.files[0];if(!f)return;
+  if(f.size>20*1024*1024){toast('الملف أكبر من أن يكون نسخة');return}
+  var fr=new FileReader();
+  fr.onload=function(){restoreFrom(String(fr.result))};
+  fr.onerror=function(){toast('تعذّرت قراءة الملف')};
+  fr.readAsText(f);
+};
+document.getElementById('undo').onclick=function(){
+  var d=clean(read(PREV));
+  if(!d){toast('لا شيء للتراجع عنه');return}
+  askYes({title:'التراجع؟',msg:'تعود البيانات كما كانت قبل آخر استعادة أو حذف شامل.',yes:'تراجع'})
+  .then(function(y){
+    if(!y)return;
+    var cur=DATA;DATA=d;save();
+    try{localStorage.setItem(PREV,JSON.stringify(cur))}catch(e){}  /* التراجع نفسه قابل للعكس */
+    drawAll();toast('عادت بياناتك السابقة');
+  });
+};
 document.getElementById('keep-copy').onclick=function(){
   keepOut.select();keepOut.setSelectionRange(0,999999);
   var ok=false;
   try{ok=document.execCommand('copy')}catch(e){}
   if(!ok&&navigator.clipboard){
     navigator.clipboard.writeText(keepOut.value)
-      .then(function(){toast('نُسخت بياناتك')},function(){toast('انسخي النص يدوياً')});
+      .then(function(){markBackup();toast('نُسخت بياناتك')},function(){toast('انسخي النص يدوياً')});
     return;
   }
+  if(ok)markBackup();
   toast(ok?'نُسخت بياناتك':'انسخي النص يدوياً');
 };
 document.getElementById('keep-restore').onclick=function(){
   var t=document.getElementById('keep-in'),raw=t.value.trim();
   if(!raw){toast('الصقي النص أولاً');t.focus();return}
-  var d;
-  try{d=JSON.parse(raw)}catch(e){toast('النص غير صالح — تأكدي من نسخه كاملاً');return}
-  if(!d||!d.classes||!d.classes.length){toast('النص غير صالح — تأكدي من نسخه كاملاً');return}
-  askYes({title:'استعادة النسخة؟',msg:'تحل محل كل الفصول والسجلات الموجودة الآن.',yes:'استعادة',peril:true})
-  .then(function(y){
-    if(!y)return;
-    DATA=d;
-    if(!DATA.records)DATA.records={};
-    DATA.classes.forEach(function(c){if(!DATA.records[c.id])DATA.records[c.id]={}});
-    if(!DATA.classes.some(function(c){return c.id===DATA.current}))DATA.current=DATA.classes[0].id;
-    save();t.value='';drawAll();toast('استُعيدت بياناتك');
-  });
+  restoreFrom(raw).then(function(ok){if(ok)t.value=''});
 };
 document.getElementById('wipe').onclick=function(){
-  askYes({title:'حذف كل البيانات؟',msg:'الفصول والأسماء والسجلات كلها. لا رجعة بعد هذه الخطوة.',
+  askYes({title:'حذف كل البيانات؟',msg:'الفصول والأسماء والسجلات كلها. يبقى زر «تراجع» متاحاً حتى عملية الاستبدال التالية.',
           yes:'حذف الكل',peril:true}).then(function(y){
     if(!y)return;
-    DATA=blank();
+    snapshot();DATA=blank();
     try{localStorage.removeItem(OLD_S);localStorage.removeItem(OLD_R)}catch(e){}
     save();drawAll();toast('حُذف كل شيء');
   });
@@ -1101,6 +1214,11 @@ function drawAll(){drawClasses();drawToday();drawNames();drawLog();drawStats();d
 drawAll();
 addEventListener('load',function(){moveSpark(tabs[0])});
 moveSpark(tabs[0]);
+
+/* يعمل بلا إنترنت ويُثبَّت كتطبيق — فقط حين يُخدم عبر http(s) */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 </body>
 </html>
